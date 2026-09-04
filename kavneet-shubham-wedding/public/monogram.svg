@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="KS monogram">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8E6F14"/>
+      <stop offset="35%" stop-color="#C9A227"/>
+      <stop offset="55%" stop-color="#F0DA98"/>
+      <stop offset="100%" stop-color="#8E6F14"/>
+    </linearGradient>
+  </defs>
+  <rect width="220" height="220" rx="36" fill="#FDF8EF"/>
+  <circle cx="110" cy="110" r="94" fill="none" stroke="url(#gold)" stroke-width="3"/>
+  <circle cx="110" cy="110" r="84" fill="none" stroke="#7A1B26" stroke-width="1.5" stroke-dasharray="4 7"/>
+  <text x="110" y="132" text-anchor="middle" font-family="Georgia, serif" font-size="72" font-weight="600" fill="url(#gold)">KS</text>
+  <text x="110" y="62" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#7A1B26">&#2678;</text>
+</svg>

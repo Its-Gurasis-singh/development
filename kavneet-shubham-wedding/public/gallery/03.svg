@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Placeholder photograph 3">
+  <defs>
+    <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1F7A5A"/>
+      <stop offset="100%" stop-color="#A9C4DE"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#g3)"/>
+  <g fill="#FDF8EF" opacity="0.22">
+    <circle cx="400" cy="430" r="190"/>
+    <circle cx="150" cy="880" r="90"/>
+    <circle cx="690" cy="150" r="60"/>
+  </g>
+  <rect x="26" y="26" width="748" height="948" fill="none" stroke="#FDF8EF" stroke-opacity="0.55" stroke-width="3"/>
+  <rect x="40" y="40" width="720" height="920" fill="none" stroke="#FDF8EF" stroke-opacity="0.3" stroke-width="1"/>
+  <text x="400" y="470" text-anchor="middle" font-family="Georgia, serif" font-size="150" fill="#FDF8EF" opacity="0.92">KS</text>
+  <text x="400" y="560" text-anchor="middle" font-family="Georgia, serif" font-size="38" letter-spacing="12" fill="#FDF8EF" opacity="0.8">PHOTO 03</text>
+  <text x="400" y="620" text-anchor="middle" font-family="Georgia, serif" font-size="24" letter-spacing="6" fill="#FDF8EF" opacity="0.6">replace with your own</text>
+</svg>
