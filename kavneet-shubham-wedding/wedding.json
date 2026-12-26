@@ -1,0 +1,217 @@
+{
+  "site": {
+    "title": {
+      "en": "Kavneet & Shubham — Wedding Invitation",
+      "pa": "ਕਵਨੀਤ ਤੇ ਸ਼ੁਭਮ — ਵਿਆਹ ਦਾ ਸੱਦਾ"
+    },
+    "defaultLanguage": "en",
+    "musicUrl": "./assets/audio/wedding-tune.mp3"
+  },
+
+  "ui": {
+    "languageOptions": { "en": "English", "pa": "ਪੰਜਾਬੀ" },
+    "playMusic": { "en": "Play music", "pa": "ਸੰਗੀਤ ਚਲਾਓ" },
+    "pauseMusic": { "en": "Pause music", "pa": "ਸੰਗੀਤ ਰੋਕੋ" }
+  },
+
+  "hero": {
+    "partnerOne": { "en": "Kavneet", "pa": "ਕਵਨੀਤ" },
+    "middleText": { "en": "&", "pa": "ਤੇ" },
+    "partnerTwo": { "en": "Shubham", "pa": "ਸ਼ੁਭਮ" }
+  },
+
+  "blessingsSection": {
+    "heading": {
+      "en": "With the blessings of",
+      "pa": "ਅਸ਼ੀਰਵਾਦ ਸਹਿਤ"
+    },
+    "scripture": {
+      "khanda": "☬",
+      "invocation": "ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ",
+      "verse": "ਨਾਨਕ ਸਤਿਗੁਰ ਤਿਨਾ ਮਿਲਾਇਆ ਜਿਨਾ ਧੁਰੇ ਪਇਆ ਸੰਜੋਗ॥"
+    },
+    "familyLines": [
+      {
+        "en": "Sdn. Arvinder Kaur\n&\nS. Pritam Singh",
+        "pa": "ਸਰਦਾਰਨੀ ਅਰਵਿੰਦਰ ਕੌਰ\nਤੇ\nਸਰਦਾਰ ਪ੍ਰੀਤਮ ਸਿੰਘ"
+      }
+    ],
+    "inviteLine": {
+      "en": "We invite you to join us in the wedding celebrations of",
+      "pa": "ਅਸੀਂ ਤੁਹਾਨੂੰ ਇਸ ਵਿਆਹ ਦੇ ਜਸ਼ਨਾਂ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਣ ਦਾ ਸੱਦਾ ਦਿੰਦੇ ਹਾਂ"
+    },
+    "coupleOne": { "en": "Kavneet Kaur", "pa": "ਕਵਨੀਤ ਕੌਰ" },
+    "coupleTwo": { "en": "Shubham Chaudhary", "pa": "ਸ਼ੁਭਮ ਚੌਧਰੀ" },
+    "joiner": { "en": "&", "pa": "ਤੇ" },
+    "familyLabel": { "en": "Daughter of", "pa": "ਸਪੁੱਤਰੀ" },
+    "familyDetail": {
+      "en": "Sdn. Kawaldeep Kaur & S. Jaspinder Singh",
+      "pa": "ਸਰਦਾਰਨੀ ਕਵਲਦੀਪ ਕੌਰ ਤੇ ਸਰਦਾਰ ਜਸਪਿੰਦਰ ਸਿੰਘ"
+    },
+    "familyLabelTwo": { "en": "Son of", "pa": "ਸਪੁੱਤਰ" },
+    "familyDetailTwo": {
+      "en": "Mrs. Sangita Chaudhary & Mr. Varinder Chaudhary",
+      "pa": "ਸ਼੍ਰੀਮਤੀ ਸੰਗੀਤਾ ਚੌਧਰੀ ਤੇ ਸ਼੍ਰੀ ਵਰਿੰਦਰ ਚੌਧਰੀ"
+    },
+    "eventsIntro": {
+      "en": "Join us for the celebrations",
+      "pa": "ਸਾਡੇ ਜਸ਼ਨਾਂ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਵੋ"
+    }
+  },
+
+  "events": [
+    {
+      "title": { "en": "Mehendi & Dhol Night", "pa": "ਮਹਿੰਦੀ ਤੇ ਢੋਲ ਨਾਈਟ" },
+      "dateText": { "en": "Friday, 22 January 2027", "pa": "ਸ਼ੁੱਕਰਵਾਰ, 22 ਜਨਵਰੀ 2027" },
+      "venue": {
+        "en": "14-A/2 Beauty Avenue, Phase No. 2, Near Basant Avenue, Amritsar",
+        "pa": "14-A/2 ਬਿਊਟੀ ਐਵੇਨਿਊ, ਫੇਜ਼ ਨੰ. 2, ਨੇੜੇ ਬਸੰਤ ਐਵੇਨਿਊ, ਅੰਮ੍ਰਿਤਸਰ"
+      },
+      "time": { "en": "", "pa": "" },
+      "mapLabel": { "en": "View Map", "pa": "ਨਕਸ਼ਾ ਵੇਖੋ" },
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=14-A%2F2+Beauty+Avenue%2C+Phase+No.+2%2C+Near+Basant+Avenue%2C+Amritsar"
+    },
+    {
+      "title": { "en": "Shagun Night", "pa": "ਸ਼ਗਨ ਨਾਈਟ" },
+      "dateText": { "en": "Sunday, 24 January 2027", "pa": "ਐਤਵਾਰ, 24 ਜਨਵਰੀ 2027" },
+      "venue": {
+        "en": "LD Garden Resort, Airport Road, Amritsar",
+        "pa": "ਐਲ.ਡੀ. ਗਾਰਡਨ ਰਿਜ਼ੌਰਟ, ਏਅਰਪੋਰਟ ਰੋਡ, ਅੰਮ੍ਰਿਤਸਰ"
+      },
+      "time": { "en": "", "pa": "" },
+      "mapLabel": { "en": "View Map", "pa": "ਨਕਸ਼ਾ ਵੇਖੋ" },
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=LD+Garden+Resort%2C+Airport+Road%2C+Amritsar"
+    },
+    {
+      "title": { "en": "Haldi Carnival", "pa": "ਹਲਦੀ ਕਾਰਨੀਵਲ" },
+      "dateText": { "en": "Monday, 25 January 2027", "pa": "ਸੋਮਵਾਰ, 25 ਜਨਵਰੀ 2027" },
+      "venue": {
+        "en": "Ramada Encore, Airport Road, Amritsar",
+        "pa": "ਰਮਾਡਾ ਐਨਕੋਰ, ਏਅਰਪੋਰਟ ਰੋਡ, ਅੰਮ੍ਰਿਤਸਰ"
+      },
+      "time": { "en": "10:00 AM Onwards", "pa": "ਸਵੇਰੇ 10:00 ਵਜੇ ਤੋਂ" },
+      "mapLabel": { "en": "View Map", "pa": "ਨਕਸ਼ਾ ਵੇਖੋ" },
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Ramada+Encore%2C+Airport+Road%2C+Amritsar"
+    },
+    {
+      "title": { "en": "The Wedding Vows", "pa": "ਵਿਆਹ ਦੀਆਂ ਰਸਮਾਂ" },
+      "dateText": { "en": "Monday, 25 January 2027", "pa": "ਸੋਮਵਾਰ, 25 ਜਨਵਰੀ 2027" },
+      "venue": {
+        "en": "Festyn Palais, Amritsar",
+        "pa": "ਫ਼ੈਸਟਿਨ ਪੈਲੇਸ, ਅੰਮ੍ਰਿਤਸਰ"
+      },
+      "time": { "en": "", "pa": "" },
+      "mapLabel": { "en": "View Map", "pa": "ਨਕਸ਼ਾ ਵੇਖੋ" },
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Festyn+Palais%2C+Amritsar"
+    },
+    {
+      "title": { "en": "Anand Karaj", "pa": "ਅਨੰਦ ਕਾਰਜ" },
+      "dateText": { "en": "Tuesday, 26 January 2027", "pa": "ਮੰਗਲਵਾਰ, 26 ਜਨਵਰੀ 2027" },
+      "venue": {
+        "en": "Gurudwara Chhevin Patshahi, A-B Block Ranjit Avenue, Amritsar",
+        "pa": "ਗੁਰਦੁਆਰਾ ਛੇਵੀਂ ਪਾਤਸ਼ਾਹੀ, ਏ-ਬੀ ਬਲਾਕ ਰਣਜੀਤ ਐਵੇਨਿਊ, ਅੰਮ੍ਰਿਤਸਰ"
+      },
+      "time": { "en": "9:30 AM Onwards", "pa": "ਸਵੇਰੇ 9:30 ਵਜੇ ਤੋਂ" },
+      "mapLabel": { "en": "View Map", "pa": "ਨਕਸ਼ਾ ਵੇਖੋ" },
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Gurudwara+Chhevin+Patshahi%2C+Ranjit+Avenue%2C+Amritsar"
+    }
+  ],
+
+  "routeSection": {
+    "title": { "en": "Find Your Way", "pa": "ਰਸਤਾ ਲੱਭੋ" },
+    "subtitle": {
+      "en": "Festyn Palais, Amritsar",
+      "pa": "ਫ਼ੈਸਟਿਨ ਪੈਲੇਸ, ਅੰਮ੍ਰਿਤਸਰ"
+    },
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Festyn+Palais%2C+Amritsar"
+  },
+
+  "storySection": {
+    "eyebrow": { "en": "Our Story", "pa": "ਸਾਡੀ ਕਹਾਣੀ" },
+    "title": { "en": "How It All Began", "pa": "ਇਹ ਸਭ ਕਿਵੇਂ ਸ਼ੁਰੂ ਹੋਇਆ" },
+    "body": {
+      "en": "From being schoolmates to best friends and now to being soulmates, life came a full circle for this beautiful couple. From sharing endless memories and joys to now preparing to say “forever” — they can’t wait for all of you to be a part of their most amazing adventure.",
+      "pa": "ਸਕੂਲ ਦੇ ਸਾਥੀਆਂ ਤੋਂ ਪੱਕੇ ਦੋਸਤ, ਤੇ ਹੁਣ ਜੀਵਨ-ਸਾਥੀ — ਇਸ ਸੋਹਣੇ ਜੋੜੇ ਲਈ ਜ਼ਿੰਦਗੀ ਨੇ ਪੂਰਾ ਚੱਕਰ ਕੱਟਿਆ ਹੈ। ਅਣਗਿਣਤ ਯਾਦਾਂ ਤੇ ਖ਼ੁਸ਼ੀਆਂ ਸਾਂਝੀਆਂ ਕਰਨ ਤੋਂ ਲੈ ਕੇ ਹੁਣ “ਹਮੇਸ਼ਾ ਲਈ” ਕਹਿਣ ਦੀ ਤਿਆਰੀ ਤੱਕ। ਉਹ ਆਪਣੇ ਇਸ ਸਭ ਤੋਂ ਸੋਹਣੇ ਸਫ਼ਰ ਵਿੱਚ ਤੁਹਾਡੇ ਸਾਰਿਆਂ ਦੇ ਸ਼ਾਮਲ ਹੋਣ ਦੀ ਬੇਸਬਰੀ ਨਾਲ ਉਡੀਕ ਕਰ ਰਹੇ ਹਨ।"
+    }
+  },
+
+  "gallery": {
+    "photos": [
+      {
+        "src": "./assets/photos/couple-beach.jpg",
+        "alt": {
+          "en": "Kavneet and Shubham together on the beach",
+          "pa": "ਕਵਨੀਤ ਤੇ ਸ਼ੁਭਮ ਸਮੁੰਦਰ ਕਿਨਾਰੇ"
+        }
+      },
+      {
+        "src": "./assets/photos/couple-evening.jpg",
+        "alt": {
+          "en": "Kavneet and Shubham at an evening celebration",
+          "pa": "ਕਵਨੀਤ ਤੇ ਸ਼ੁਭਮ ਇੱਕ ਸ਼ਾਮ ਦੇ ਜਸ਼ਨ ਵਿੱਚ"
+        }
+      },
+      {
+        "src": "./assets/photos/couple-mirror.jpg",
+        "alt": {
+          "en": "Kavneet and Shubham in a mirror portrait at a celebration",
+          "pa": "ਕਵਨੀਤ ਤੇ ਸ਼ੁਭਮ ਜਸ਼ਨ ਵਿੱਚ ਸ਼ੀਸ਼ੇ ਅੱਗੇ"
+        }
+      }
+    ]
+  },
+
+  "detailsSection": {
+    "title": { "en": "Good To Know", "pa": "ਜਾਣਨ ਯੋਗ ਗੱਲਾਂ" },
+    "intro": {
+      "en": "Tag your moments and follow along as the celebrations unfold.",
+      "pa": "ਆਪਣੇ ਪਲ ਟੈਗ ਕਰੋ ਤੇ ਜਸ਼ਨਾਂ ਨਾਲ ਜੁੜੇ ਰਹੋ।"
+    },
+    "items": [
+      {
+        "icon": "./assets/icons/hashtag.svg",
+        "title": { "en": "Hashtag", "pa": "ਹੈਸ਼ਟੈਗ" },
+        "body": {
+          "en": "Tag your photos and videos so we can relive every moment.",
+          "pa": "ਆਪਣੀਆਂ ਤਸਵੀਰਾਂ ਤੇ ਵੀਡੀਓ ਟੈਗ ਕਰੋ।"
+        },
+        "highlight": { "en": "#KavneetSHUBHhogyi", "pa": "#KavneetSHUBHhogyi" }
+      },
+      {
+        "icon": "./assets/icons/instagram.svg",
+        "title": { "en": "Instagram", "pa": "ਇੰਸਟਾਗ੍ਰਾਮ" },
+        "body": {
+          "en": "Follow the page for updates, photos and behind-the-scenes.",
+          "pa": "ਅੱਪਡੇਟ ਤੇ ਤਸਵੀਰਾਂ ਲਈ ਸਾਡਾ ਪੇਜ ਫ਼ਾਲੋ ਕਰੋ।"
+        },
+        "highlight": { "en": "@the.shubhneet.story", "pa": "@the.shubhneet.story" }
+      }
+    ]
+  },
+
+  "socialSection": {
+    "title": { "en": "Follow Along", "pa": "ਨਾਲ ਜੁੜੇ ਰਹੋ" },
+    "subtitle": {
+      "en": "@the.shubhneet.story on Instagram",
+      "pa": "ਇੰਸਟਾਗ੍ਰਾਮ ’ਤੇ @the.shubhneet.story"
+    },
+    "url": "https://www.instagram.com/the.shubhneet.story/"
+  },
+
+  "countdownSection": {
+    "title": { "en": "Counting Down", "pa": "ਦਿਨ ਗਿਣ ਰਹੇ ਹਾਂ" },
+    "targetDate": "2027-01-26T09:30:00+05:30",
+    "message": {
+      "en": "Until we say our vows at the wedding.",
+      "pa": "ਵਿਆਹ ਵਿੱਚ ਸਾਡੇ ਵਚਨਾਂ ਤੱਕ।"
+    },
+    "footer": { "en": "#KavneetSHUBHhogyi", "pa": "#KavneetSHUBHhogyi" },
+    "completeText": { "en": "The day is here", "pa": "ਉਹ ਦਿਨ ਆ ਗਿਆ" },
+    "units": {
+      "days": { "en": "Days", "pa": "ਦਿਨ" },
+      "hours": { "en": "Hours", "pa": "ਘੰਟੇ" },
+      "minutes": { "en": "Mins", "pa": "ਮਿੰਟ" },
+      "seconds": { "en": "Secs", "pa": "ਸਕਿੰਟ" }
+    }
+  }
+}
