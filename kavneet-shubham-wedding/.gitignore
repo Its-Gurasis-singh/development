@@ -1,6 +1,6 @@
-node_modules
-.next
-out
+node_modules/
+.vercel
 .DS_Store
-*.tsbuildinfo
-next-env.d.ts
+Thumbs.db
+
+.vercel

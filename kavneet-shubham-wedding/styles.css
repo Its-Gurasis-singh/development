@@ -1,0 +1,1319 @@
+/* ==========================================================================
+   Kavneet Kaur & Shubham Chaudhary — wedding invitation
+   Original stylesheet. Design language: night-sky + cream/gold Indian wedding
+   invitation, container-query driven so the whole layout scales as one unit.
+   ========================================================================== */
+
+:root {
+  --ink-black: #000000;
+  --ink-night: #0c1822;
+  --jade: #3b9b8b;
+  --cream: #f4e8c1;
+  --cream-soft: #d1e0d9;
+  --forest: #3c6a58;
+  --gold: #dfa856;
+  --blush: rgb(251, 237, 226);
+  --olive: #696b36;
+  --card-paper: #efe3d1;
+  --card-edge: #c2aa80;
+  --card-edge-deep: #a88f63;
+
+  --shadow-strong: 0 0 50px rgba(0, 0, 0, 0.8);
+  --shadow-card: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--ink-black);
+  background-image: radial-gradient(circle at top, #24476f 0%, #0f1826 42%, #000000 100%);
+  color: #ffffff;
+  font-family: "Montserrat", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body[data-lang="pa"] {
+  font-family: "Noto Sans Gurmukhi", "Montserrat", sans-serif;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Punjabi has no matching display serif — fall back to the Gurmukhi face for
+   the headline classes so nothing renders as tofu. */
+body[data-lang="pa"] .hero-name,
+body[data-lang="pa"] .hero-connector,
+body[data-lang="pa"] .section-title,
+body[data-lang="pa"] .invite-title,
+body[data-lang="pa"] .couple-name,
+body[data-lang="pa"] .cta-title,
+body[data-lang="pa"] .story-title,
+body[data-lang="pa"] .countdown-title,
+body[data-lang="pa"] .blessing-line,
+body[data-lang="pa"] .support-family,
+body[data-lang="pa"] .footer-mark,
+body[data-lang="pa"] .eyebrow,
+body[data-lang="pa"] .event-title,
+body[data-lang="pa"] .info-title,
+body[data-lang="pa"] .countdown-copy,
+body[data-lang="pa"] .countdown-timer {
+  font-family: "Noto Sans Gurmukhi", "Montserrat", sans-serif;
+}
+
+.site-root {
+  min-height: 100vh;
+}
+
+.loading-state,
+.error-state {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 2rem;
+  text-align: center;
+  color: var(--cream);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   Floating controls: language switch + music toggle
+   -------------------------------------------------------------------------- */
+
+.floating-controls {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+}
+
+.lang-switch {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  display: inline-flex;
+  gap: 0.35rem;
+  padding: 0.35rem;
+  border: 1px solid rgba(244, 232, 193, 0.45);
+  border-radius: 999px;
+  background: rgba(12, 24, 34, 0.58);
+  backdrop-filter: blur(10px);
+  pointer-events: auto;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.18);
+}
+
+.lang-switch button {
+  border: 0;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(244, 232, 193, 0.82);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.lang-switch button.is-active {
+  background: var(--cream);
+  color: #10242f;
+}
+
+.lang-switch button:hover {
+  transform: translateY(-1px);
+}
+
+.music-toggle {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 2px solid #ffffff;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #000000;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.3s ease;
+}
+
+.music-toggle:hover {
+  transform: scale(1.07);
+}
+
+.music-icon {
+  display: none;
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.music-icon.is-visible {
+  display: block;
+}
+
+/* Draws attention to the toggle until audio actually starts. */
+.audio-pulse {
+  animation: attentionPulse 2s infinite;
+}
+
+/* --------------------------------------------------------------------------
+   Shell
+   -------------------------------------------------------------------------- */
+
+.app-container {
+  position: relative;
+  width: min(100vw, 1280px);
+  max-width: 1280px;
+  margin: 0 auto;
+  overflow: hidden;
+  container-type: inline-size;
+  /* Tone-on-tone jade damask: an original ornament tile over the jade ground,
+     with a soft highlight across the top so the hero has some depth. */
+  background-color: var(--jade);
+  background-image:
+    radial-gradient(120% 55% at 50% 0%, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 60%),
+    url("./assets/decor/damask-tile.svg");
+  background-repeat: no-repeat, repeat;
+  background-size: 100% 1600px, 240px 240px;
+  background-attachment: scroll;
+  box-shadow: var(--shadow-strong);
+}
+
+/* Palace-and-courtyard scene across the top. Its courtyard is transparent, so
+   the jade damask above shows through and the two read as one continuous
+   ground running down behind the hero. */
+.background-top {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: auto;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.lantern-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 35%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.lantern {
+  position: absolute;
+  filter: drop-shadow(0 0 15px rgba(255, 140, 0, 0.95));
+  will-change: transform, top, opacity;
+}
+
+/* --------------------------------------------------------------------------
+   Hero
+   -------------------------------------------------------------------------- */
+
+.hero {
+  position: absolute;
+  top: clamp(210px, calc(28cqw - 26px), 360px);
+  left: 0;
+  z-index: 20;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 clamp(1rem, 4cqw, 3rem);
+  text-align: center;
+}
+
+.hero-name {
+  margin: 0;
+  color: var(--cream);
+  font-family: "Cormorant", serif;
+  max-width: 100%;
+  font-size: clamp(4.5rem, 14cqw, 10rem);
+  line-height: 0.92;
+  letter-spacing: clamp(0.05em, 0.1em, 0.13em);
+  text-transform: uppercase;
+  text-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  white-space: nowrap;
+  word-break: keep-all;
+  will-change: transform;
+}
+
+.hero-connector {
+  margin: 1.5cqw 0;
+  color: var(--cream);
+  font-family: "Cormorant", serif;
+  max-width: 100%;
+  font-size: clamp(2.5rem, 5.6cqw, 4.8rem);
+  font-style: italic;
+  letter-spacing: clamp(0.08em, 0.16em, 0.2em);
+  will-change: transform;
+}
+
+/* --------------------------------------------------------------------------
+   Section frames
+   -------------------------------------------------------------------------- */
+
+.section-green,
+.section-pink,
+.section-yellow,
+.section-night {
+  position: relative;
+  width: 100%;
+}
+
+.section-green {
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: clamp(1280px, 162cqw, 2100px);
+  padding-bottom: 10cqw;
+}
+
+.section-pink {
+  z-index: 30;
+  padding-top: 20cqw;
+  padding-bottom: 10cqw;
+  background-color: #7d4f4a;
+  background-image: linear-gradient(180deg, #8a5a52 0%, #6f4340 55%, #5c3733 100%);
+}
+
+.section-yellow {
+  z-index: 20;
+  padding-top: 20cqw;
+  padding-bottom: 10cqw;
+  background-color: #e8d9a8;
+  background-image: linear-gradient(180deg, #f0e4bb 0%, #e6d5a2 60%, #dcc98f 100%);
+}
+
+.section-night {
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 30cqw;
+  padding-bottom: 50cqw;
+  background-color: var(--ink-night);
+  /* Night artwork over the gradient. Layered rather than replacing it, so a
+     browser that cannot decode AVIF still paints the gradient underneath. */
+  background-image:
+    url("./assets/decor/night-sky.avif"),
+    radial-gradient(circle at 50% 0%, #1d3550 0%, #101f31 45%, #060b12 100%);
+  background-size: cover, cover;
+  background-position: top center, top center;
+  background-repeat: no-repeat, no-repeat;
+}
+
+/* A soft woven texture over the flat section fills, so large areas of colour
+   read as paper rather than as a plain block. */
+.section-green::before,
+.section-pink::before,
+.section-yellow::before,
+.section-night::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.035) 0 2px, transparent 2px 6px),
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.035) 0 2px, transparent 2px 6px);
+}
+
+.section-shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.section-green .section-shell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.section-pink .section-shell,
+.section-yellow .section-shell,
+.section-night .section-shell {
+  padding-top: 15cqw;
+}
+
+/* --------------------------------------------------------------------------
+   Blessings + invitation
+   -------------------------------------------------------------------------- */
+
+.sacred-block {
+  margin-top: -40px;
+  margin-bottom: 6cqw;
+  padding: 0 4cqw;
+  text-align: center;
+  font-family: "Noto Sans Gurmukhi", serif;
+  color: var(--cream);
+  text-shadow: 0 10px 18px rgba(0, 0, 0, 0.28);
+}
+
+.sacred-invocation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  margin: 0 0 2.2cqw;
+  font-size: clamp(1.45rem, 4.2cqw, 3.2rem);
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+
+.sacred-khanda {
+  color: var(--gold);
+  font-size: 1.15em;
+  line-height: 1;
+}
+
+.sacred-verse {
+  margin: 0;
+  max-width: min(100%, 44ch);
+  margin-inline: auto;
+  font-size: clamp(0.92rem, 2.3cqw, 1.75rem);
+  line-height: 1.75;
+  opacity: 0.92;
+}
+
+.blessing-copy,
+.invite-copy,
+.story-copy,
+.countdown-block {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 4cqw;
+  color: var(--cream-soft);
+  font-family: "Gotu", sans-serif;
+  max-width: min(100%, 34ch);
+  font-size: clamp(1rem, 2.2cqw, 1.9rem);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.blessing-line {
+  margin: 0;
+  padding: 0 4cqw;
+  color: var(--cream);
+  font-family: "Cormorant", serif;
+  max-width: min(100%, 22ch);
+  font-size: clamp(2rem, 4.2cqw, 4rem);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.divider-line {
+  width: 12cqw;
+  height: 1px;
+  margin: 2cqw 0;
+  background: var(--cream);
+  opacity: 0.4;
+}
+
+.invite-title {
+  margin: 6cqw 0;
+  color: var(--cream);
+  font-family: "Cormorant", serif;
+  max-width: 100%;
+  font-size: clamp(3rem, 10cqw, 7.4rem);
+  letter-spacing: clamp(0.08em, 0.16em, 0.2em);
+  text-transform: uppercase;
+  opacity: 0.9;
+  overflow-wrap: anywhere;
+}
+
+/* "Save the Date" used to sit between the blessings and the invitation and
+   carried the separation in its own margin. Without it the two blocks collide,
+   so the gap lives here now. */
+.invite-copy {
+  margin-top: 9cqw;
+}
+
+.invite-copy .eyebrow {
+  margin-bottom: 5cqw;
+  padding: 0 8cqw;
+  font-weight: 300;
+}
+
+.couple-name {
+  margin: 0;
+  color: var(--cream);
+  font-family: "Cormorant Upright", serif;
+  max-width: 100%;
+  font-size: clamp(3rem, 9cqw, 6.4rem);
+  line-height: 1.04;
+  overflow-wrap: anywhere;
+}
+
+.couple-ampersand {
+  /* Separates the two name-plus-parents groups, so it needs air above it. */
+  margin: 5cqw 0 2cqw;
+  color: var(--cream);
+  font-family: "Cormorant Upright", serif;
+  font-size: clamp(2.75rem, 7cqw, 5.2rem);
+  font-style: italic;
+}
+
+.support-copy {
+  margin: 0;
+  padding: 0 8cqw;
+  color: var(--cream-soft);
+  max-width: min(100%, 42ch);
+  font-size: clamp(0.95rem, 1.9cqw, 1.5rem);
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* "Daughter of" / "Son of" sits directly beneath its name. */
+.support-copy.is-under-name {
+  margin-top: 1.5cqw;
+}
+
+.support-family {
+  margin: 2cqw 0 0;
+  color: var(--cream);
+  font-family: "Cormorant", serif;
+  max-width: min(100%, 26ch);
+  font-size: clamp(1.6rem, 3.2cqw, 3rem);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.support-family.is-last {
+  margin-bottom: 10cqw;
+}
+
+/* --------------------------------------------------------------------------
+   Event cards
+   -------------------------------------------------------------------------- */
+
+.events-grid {
+  position: relative;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10cqw 5cqw;
+  width: 80cqw;
+  margin: 0 auto;
+}
+
+.event-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.event-card-bg {
+  width: 100%;
+  display: block;
+  aspect-ratio: 620 / 760;
+  filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.18));
+}
+
+.event-flower {
+  position: absolute;
+  width: 45%;
+  z-index: 10;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.12));
+  pointer-events: none;
+}
+
+.event-flower.is-top {
+  top: -10%;
+  left: -10%;
+}
+
+.event-flower.is-bottom {
+  right: -10%;
+  bottom: -10%;
+  transform: rotate(180deg);
+}
+
+.event-card-copy {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2cqw 6cqw 0;
+  text-align: center;
+}
+
+.event-title {
+  margin: 0 0 2.5cqw;
+  color: var(--forest);
+  font-family: "Aboreto", sans-serif;
+  max-width: 100%;
+  font-size: clamp(1.4rem, 3.6cqw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: clamp(0.03em, 0.07em, 0.11em);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.event-meta,
+.event-link {
+  margin: 0 0 0.8cqw;
+  color: var(--forest);
+  max-width: 100%;
+  font-size: clamp(0.95rem, 2.2cqw, 1.7rem);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.event-time {
+  font-weight: 700;
+}
+
+.event-link {
+  margin-bottom: 0;
+  padding-bottom: 0.2cqw;
+  border-bottom: 2px solid var(--forest);
+  font-family: "Aboreto", sans-serif;
+  font-size: clamp(0.82rem, 1.8cqw, 1.25rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   Call-to-action blocks (route / RSVP / social)
+   -------------------------------------------------------------------------- */
+
+.cta-block {
+  position: relative;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  text-align: center;
+}
+
+.route-block {
+  margin: 15cqw 0 35cqw;
+}
+
+.follow-block {
+  z-index: 60;
+  margin: 10cqw 0 35cqw;
+}
+
+.cta-title {
+  margin: 0 0 2cqw;
+  max-width: min(100%, 22ch);
+  line-height: 1.02;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.route-block .cta-title {
+  color: var(--cream);
+  font-family: "Aboreto", sans-serif;
+  font-size: clamp(2rem, 6.4cqw, 5.4rem);
+  font-weight: 700;
+  letter-spacing: clamp(0.05em, 0.09em, 0.12em);
+}
+
+/* Follow Along sits on the maroon section, so it takes the blush treatment. */
+.follow-block .cta-title {
+  color: var(--blush);
+  font-family: "Yaldevi", sans-serif;
+  font-size: clamp(2.4rem, 7cqw, 5.8rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.cta-subtitle {
+  margin: 0 0 4cqw;
+  max-width: min(100%, 34ch);
+  font-size: clamp(0.95rem, 1.9cqw, 1.45rem);
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0.82;
+  overflow-wrap: anywhere;
+}
+
+.route-block .cta-subtitle {
+  color: var(--cream-soft);
+}
+
+.follow-block .cta-subtitle {
+  color: var(--blush);
+  font-weight: 700;
+}
+
+.pulse-link {
+  position: relative;
+  width: 14cqw;
+  height: 14cqw;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: currentColor;
+  text-decoration: none;
+  transition: transform 0.3s ease;
+}
+
+.pulse-link:hover {
+  transform: scale(1.08);
+}
+
+.pulse-link::before,
+.pulse-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  animation: pulseAnim 2s linear infinite;
+}
+
+.pulse-link::after {
+  animation-delay: 1s;
+}
+
+.pulse-dot {
+  width: 3.5cqw;
+  height: 3.5cqw;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.route-block .pulse-link {
+  color: var(--cream);
+}
+
+.follow-block .pulse-link {
+  color: var(--blush);
+}
+
+/* --------------------------------------------------------------------------
+   Section-foot ornament
+   -------------------------------------------------------------------------- */
+
+.motif-frame {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 45;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  transform: translateY(30%);
+  pointer-events: none;
+}
+
+.motif-image {
+  width: 85%;
+  object-fit: contain;
+  filter: drop-shadow(0 22px 30px rgba(0, 0, 0, 0.28));
+  will-change: transform, opacity;
+}
+
+.motif-image.is-narrow {
+  width: 75%;
+}
+
+/* --------------------------------------------------------------------------
+   Story + gallery
+   -------------------------------------------------------------------------- */
+
+.section-pink-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 8cqw;
+  text-align: center;
+  color: var(--blush);
+}
+
+.story-copy .eyebrow {
+  margin-bottom: 2cqw;
+  color: var(--blush);
+  font-size: clamp(0.85rem, 2.6cqw, 1.8rem);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.story-title {
+  margin: 0 0 6cqw;
+  color: var(--blush);
+  font-family: "Yaldevi", sans-serif;
+  max-width: min(100%, 20ch);
+  font-size: clamp(2.5rem, 7.2cqw, 5.8rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: clamp(0.04em, 0.1em, 0.15em);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.story-body {
+  max-width: 85%;
+  margin: 0 0 10cqw;
+  color: var(--blush);
+  font-size: clamp(1rem, 1.9cqw, 1.55rem);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.gallery-frame {
+  position: relative;
+  width: 80cqw;
+  margin: 0 auto 15cqw;
+}
+
+.gallery-shell {
+  position: relative;
+  width: 100%;
+  padding: 2.5cqw;
+  border: 3px solid var(--card-edge);
+  border-radius: 35cqw 35cqw 6cqw 6cqw;
+  background: var(--card-paper);
+  box-shadow: var(--shadow-card);
+}
+
+.gallery-pin {
+  position: absolute;
+  top: -5cqw;
+  left: 50%;
+  z-index: 30;
+  width: 10cqw;
+  height: 10cqw;
+  border: 3px solid var(--card-edge);
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--card-paper);
+  transform: translateX(-50%);
+  box-shadow: 0 12px 22px rgba(0, 0, 0, 0.16);
+}
+
+.gallery-pin::after {
+  content: "";
+  width: 5cqw;
+  height: 5cqw;
+  border: 1px solid var(--card-edge-deep);
+  border-radius: 999px;
+  background: var(--cream);
+}
+
+.gallery-stage {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border: 2px solid var(--card-edge-deep);
+  border-radius: 30cqw 30cqw 4cqw 4cqw;
+  background: #ffffff;
+}
+
+.gallery-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.gallery-photo.is-active {
+  opacity: 1;
+}
+
+.gallery-dots {
+  position: absolute;
+  left: 0;
+  bottom: 3cqw;
+  z-index: 40;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 2cqw;
+}
+
+.gallery-dot {
+  width: 2cqw;
+  height: 2cqw;
+  min-width: 8px;
+  min-height: 8px;
+  padding: 0;
+  border: 1px solid #8d8579;
+  border-radius: 999px;
+  background: #ffffff;
+  opacity: 0.5;
+  cursor: pointer;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.gallery-dot.is-active {
+  opacity: 1;
+}
+
+.gallery-dot:hover {
+  transform: scale(1.08);
+}
+
+/* --------------------------------------------------------------------------
+   Good-to-know details
+   -------------------------------------------------------------------------- */
+
+.details-block {
+  padding: 0 8cqw;
+  color: var(--olive);
+  text-align: center;
+}
+
+.section-title {
+  margin: 0 0 6cqw;
+  font-family: "Aboreto", sans-serif;
+  max-width: min(100%, 22ch);
+  font-size: clamp(2.1rem, 6.2cqw, 5rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: clamp(0.04em, 0.1em, 0.15em);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.details-intro {
+  margin: 0 auto 12cqw;
+  max-width: 84%;
+  font-size: clamp(1rem, 1.9cqw, 1.45rem);
+  line-height: 1.7;
+  opacity: 0.9;
+  overflow-wrap: anywhere;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10cqw 4cqw;
+  margin-bottom: 15cqw;
+}
+
+.info-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.info-icon {
+  width: 7cqw;
+  height: 7cqw;
+  margin-bottom: 3cqw;
+  opacity: 0.8;
+}
+
+.info-title {
+  margin: 0 0 1cqw;
+  font-family: "Aboreto", sans-serif;
+  max-width: 100%;
+  font-size: clamp(1rem, 2.8cqw, 2rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.info-body {
+  margin: 0;
+  font-size: clamp(0.92rem, 1.55cqw, 1.2rem);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.info-highlight {
+  display: block;
+  margin-top: 0.5cqw;
+  font-size: clamp(1rem, 2cqw, 1.5rem);
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   Countdown + closing mark
+   -------------------------------------------------------------------------- */
+
+.countdown-block {
+  position: relative;
+  z-index: 20;
+  padding: 0 10cqw;
+}
+
+.countdown-title {
+  margin: 0 0 2cqw;
+  color: var(--gold);
+  font-family: "Cormorant", serif;
+  max-width: min(100%, 24ch);
+  font-size: clamp(2.5rem, 5.7cqw, 4.8rem);
+  letter-spacing: clamp(0.04em, 0.08em, 0.1em);
+  overflow-wrap: anywhere;
+}
+
+.countdown-copy {
+  margin: 0 0 10cqw;
+  color: var(--gold);
+  max-width: min(100%, 48ch);
+  font-size: clamp(1rem, 1.8cqw, 1.35rem);
+  line-height: 1.7;
+  opacity: 0.7;
+  overflow-wrap: anywhere;
+}
+
+.countdown-timer {
+  margin-bottom: 6cqw;
+  color: var(--gold);
+  font-family: "Cormorant", serif;
+  max-width: min(100%, 18ch);
+  font-size: clamp(1.8rem, 3.4cqw, 3rem);
+  font-weight: 700;
+  letter-spacing: clamp(0.03em, 0.08em, 0.12em);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.countdown-timer .count-value {
+  color: #ffffff;
+}
+
+.sparkle-area {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-top: 10cqw;
+  min-height: 14cqw;
+}
+
+.footer-mark {
+  position: relative;
+  z-index: 20;
+  margin: 0;
+  color: #ffffff;
+  font-family: "Cormorant", serif;
+  max-width: min(100%, 22ch);
+  font-size: clamp(2rem, 5.1cqw, 4.4rem);
+  font-weight: 700;
+  letter-spacing: clamp(0.06em, 0.16em, 0.24em);
+  text-align: center;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+  overflow-wrap: anywhere;
+}
+
+.sparkle {
+  position: absolute;
+  z-index: 10;
+  border-radius: 999px;
+  background: #ffffff;
+  opacity: 0;
+  animation: sparkleAnim 1.5s ease-out forwards;
+  will-change: transform, opacity;
+}
+
+/* --------------------------------------------------------------------------
+   Keyframes
+   -------------------------------------------------------------------------- */
+
+@keyframes floatUp {
+  0% {
+    top: 120%;
+    opacity: 0;
+    transform: scale(1) rotate(-5deg);
+  }
+
+  5%,
+  95% {
+    opacity: 0.95;
+  }
+
+  100% {
+    top: -30%;
+    opacity: 0;
+    transform: scale(1.05) rotate(5deg);
+  }
+}
+
+@keyframes pulseAnim {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+@keyframes sparkleAnim {
+  0% {
+    opacity: 0;
+    transform: scale(0) translateY(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.5) translateY(-10px);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(0) translateY(-20px);
+  }
+}
+
+@keyframes attentionPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(223, 168, 86, 0.7);
+  }
+
+  70% {
+    box-shadow: 0 0 0 15px rgba(223, 168, 86, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(223, 168, 86, 0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Breakpoints
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 640px) {
+  .sacred-invocation {
+    font-size: clamp(1.35rem, 3.6cqw, 2.8rem);
+  }
+
+  .blessing-line {
+    font-size: 4.5cqw;
+  }
+
+  .couple-name {
+    font-size: 8cqw;
+  }
+
+  .couple-ampersand {
+    font-size: 7cqw;
+  }
+
+  .support-family {
+    font-size: 3.4cqw;
+  }
+
+  .events-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6cqw 5cqw;
+    width: 85cqw;
+  }
+
+  .event-title {
+    font-size: 3.6cqw;
+  }
+
+  .event-meta {
+    font-size: 2.4cqw;
+  }
+
+  .event-link {
+    font-size: 2cqw;
+  }
+
+  .gallery-frame {
+    width: 50cqw;
+  }
+
+  .motif-image {
+    width: 60%;
+  }
+
+  .motif-image.is-narrow {
+    width: 50%;
+  }
+
+  .footer-mark {
+    font-size: 6cqw;
+  }
+}
+
+@media (max-width: 767px) {
+  .app-container {
+    width: 100vw;
+    box-shadow: none;
+  }
+
+  .hero {
+    top: clamp(172px, 44vw, 230px);
+    padding: 0 0.85rem;
+  }
+
+  .hero-name {
+    font-size: clamp(3.5rem, 18.7vw, 5.05rem);
+    line-height: 0.9;
+    letter-spacing: 0.035em;
+  }
+
+  .hero-connector {
+    margin: 0.45rem 0;
+    font-size: clamp(1.6rem, 8vw, 2.5rem);
+    letter-spacing: 0.09em;
+  }
+
+  .section-green {
+    padding-top: clamp(880px, 244vw, 1080px);
+    padding-bottom: 3.5rem;
+  }
+
+  .eyebrow {
+    font-size: clamp(0.88rem, 3.8vw, 1.05rem);
+    letter-spacing: 0.09em;
+  }
+
+  /* 14ch broke "Sdn. Arvinder Kaur" mid-name. Wider measure and a smaller
+     face keep each name on its own line. */
+  .blessing-line {
+    max-width: 22ch;
+    font-size: clamp(1.35rem, 7.4vw, 2.2rem);
+  }
+
+  .sacred-block {
+    padding: 0 1.5cqw;
+  }
+
+  .sacred-verse {
+    max-width: 100%;
+    font-size: clamp(0.98rem, 4.1vw, 1.2rem);
+    line-height: 1.85;
+  }
+
+  .invite-title {
+    font-size: clamp(2.5rem, 15vw, 4.5rem);
+    letter-spacing: 0.08em;
+  }
+
+  .couple-name {
+    font-size: clamp(2rem, 11vw, 3.2rem);
+  }
+
+  .couple-ampersand {
+    font-size: clamp(1.6rem, 8vw, 2.4rem);
+  }
+
+  .support-family {
+    font-size: clamp(1.15rem, 6vw, 1.9rem);
+  }
+
+  .event-title {
+    font-size: clamp(1.15rem, 6.4vw, 1.9rem);
+  }
+
+  .event-meta {
+    font-size: clamp(0.82rem, 4vw, 1.05rem);
+  }
+
+  /* "View Map" is a tap target, so it needs a readable face and real height
+     rather than the 12px it inherited. */
+  .event-link {
+    padding-top: 0.8rem;
+    padding-bottom: 0.45rem;
+    font-size: clamp(0.86rem, 3.7vw, 1.05rem);
+  }
+
+  .story-body {
+    max-width: 100%;
+  }
+
+  /* Two columns left ~150px each, which wrapped the hashtag and ran the body
+     copy to six lines. One column per card instead. */
+  .info-grid {
+    grid-template-columns: 1fr;
+    gap: 11cqw 0;
+  }
+
+  .info-body,
+  .info-highlight {
+    max-width: 30ch;
+    margin-inline: auto;
+  }
+
+  .countdown-timer {
+    max-width: 24ch;
+  }
+
+  .music-toggle {
+    right: 1rem;
+    bottom: 1rem;
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .lang-switch {
+    top: 0.9rem;
+    left: 0.9rem;
+  }
+
+  .lang-switch button {
+    padding: 0.5rem 0.8rem;
+    font-size: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lantern,
+  .sparkle,
+  .audio-pulse,
+  .pulse-link::before,
+  .pulse-link::after {
+    animation: none !important;
+  }
+
+  .gallery-photo {
+    transition: none;
+  }
+}
